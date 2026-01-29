@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://wulv6wsfq1s"]
+
+[ext_resource type="FontFile" uid="uid://blq3rag2m1dw1" path="res://assets/fonts/LCDBlock.ttf" id="1_o7i0r"]
+[ext_resource type="StyleBox" uid="uid://cij15hlic22wv" path="res://resources/play_button_text.tres" id="2_he1sj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2jwc"]
+bg_color = Color(0.7372549, 0.87058824, 0.9529412, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(380, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -190.0
+offset_right = 190.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r2jwc")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Button" type="Button" parent="Panel/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_o7i0r")
+theme_override_font_sizes/font_size = 150
+theme_override_styles/normal = ExtResource("2_he1sj")
+text = "PLAY
+GAME!"

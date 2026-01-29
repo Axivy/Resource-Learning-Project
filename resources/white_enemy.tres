@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="enemy_type" load_steps=3 format=3 uid="uid://p1a8uo7oxpru"]
+
+[ext_resource type="Script" uid="uid://do5lnbkpsu3o8" path="res://util/enemy_resource.gd" id="1_6f3ky"]
+[ext_resource type="Texture2D" uid="uid://1skqkh84618y" path="res://assets/enemies/whiteenemy.png" id="2_panmo"]
+
+[resource]
+script = ExtResource("1_6f3ky")
+Name = "white_enemy"
+health = 100.0
+speed = 100.0
+damage = 20.0
+texture = ExtResource("2_panmo")
+metadata/_custom_type_script = "uid://do5lnbkpsu3o8"

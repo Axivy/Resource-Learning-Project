@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://bsg8v0fm1wqsp"]
+
+[ext_resource type="PackedScene" uid="uid://dw0audss42i4y" path="res://scenes/player.tscn" id="1_j5px3"]
+[ext_resource type="Script" uid="uid://8jy736c2176c" path="res://scripts/root.gd" id="1_twpsu"]
+[ext_resource type="FontFile" uid="uid://blq3rag2m1dw1" path="res://assets/fonts/LCDBlock.ttf" id="2_j287u"]
+[ext_resource type="PackedScene" uid="uid://bcp68c5nw0riy" path="res://scenes/game_over.tscn" id="2_sqa0i"]
+[ext_resource type="PackedScene" uid="uid://wulv6wsfq1s" path="res://scenes/start_screen.tscn" id="3_jh1ax"]
+[ext_resource type="Script" uid="uid://b46okg58lyfxr" path="res://scenes/game_over.gd" id="3_kycxp"]
+[ext_resource type="Script" uid="uid://dvh31ln2u8es7" path="res://scripts/enemy_behavior.gd" id="3_lrqlo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5sfjl"]
+font = ExtResource("2_j287u")
+font_size = 80
+font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+
+[sub_resource type="Curve2D" id="Curve2D_sqa0i"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 640, 0, 0, 0, 0, 0, 640, 640, 0, 0, 0, 0, 0, 640, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="root" type="Node2D"]
+script = ExtResource("1_twpsu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="round_label" type="Label" parent="CanvasLayer/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 35.0
+offset_right = 110.0
+offset_bottom = 104.0
+grow_horizontal = 2
+text = "ROUND: 0"
+label_settings = SubResource("LabelSettings_5sfjl")
+
+[node name="GameOver" parent="CanvasLayer" instance=ExtResource("2_sqa0i")]
+script = ExtResource("3_kycxp")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StartScreen" parent="CanvasLayer" instance=ExtResource("3_jh1ax")]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Player" parent="." instance=ExtResource("1_j5px3")]
+bullet_rate = 0.15
+
+[node name="EnemyBehavior" type="Node2D" parent="."]
+script = ExtResource("3_lrqlo")
+
+[node name="EnemySpawnPath" type="Path2D" parent="EnemyBehavior"]
+curve = SubResource("Curve2D_sqa0i")
+
+[node name="SpawnLocation" type="PathFollow2D" parent="EnemyBehavior/EnemySpawnPath"]
+
+[node name="SpawnTimer" type="Timer" parent="EnemyBehavior"]
+
+[node name="RoundTimer" type="Timer" parent="."]
+
+[connection signal="pressed" from="CanvasLayer/GameOver/Panel/MarginContainer/VBoxContainer/MarginContainer/Button" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/StartScreen/Panel/MarginContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="EnemyBehavior/SpawnTimer" to="EnemyBehavior" method="_on_spawn_timer_timeout"]
+
+[editable path="CanvasLayer/GameOver"]
+[editable path="CanvasLayer/StartScreen"]

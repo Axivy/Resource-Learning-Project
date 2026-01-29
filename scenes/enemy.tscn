@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d237a8m54dkem"]
+
+[ext_resource type="Script" uid="uid://25pd518c2n8a" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(32, 32)
+
+[node name="Enemy" type="Area2D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_7p1mj")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_md0e3")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,211 @@
+[gd_scene load_steps=10 format=3 uid="uid://bcp68c5nw0riy"]
+
+[ext_resource type="FontFile" uid="uid://blq3rag2m1dw1" path="res://assets/fonts/LCDBlock.ttf" id="1_xeevv"]
+[ext_resource type="StyleBox" uid="uid://cij15hlic22wv" path="res://resources/play_button_text.tres" id="2_wqhvx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0nqlu"]
+bg_color = Color(0.7372549, 0.87058824, 0.9529412, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqhvx"]
+line_spacing = 10.0
+font = ExtResource("1_xeevv")
+font_size = 84
+outline_size = 9
+outline_color = Color(0.4495932, 0.7290478, 0.9600206, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.30588236)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbwuq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_racf3"]
+font = ExtResource("1_xeevv")
+font_size = 43
+outline_size = 8
+outline_color = Color(0.4509804, 0.7294118, 0.9607843, 1)
+shadow_size = 7
+shadow_color = Color(0, 0, 0, 0.30588236)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7m3ot"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v3hpu"]
+font = ExtResource("1_xeevv")
+font_size = 52
+outline_size = 9
+outline_color = Color(0.4509804, 0.7294118, 0.9607843, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.30588236)
+
+[sub_resource type="LabelSettings" id="LabelSettings_irg28"]
+font = ExtResource("1_xeevv")
+font_size = 52
+outline_size = 9
+outline_color = Color(0.4509804, 0.7294118, 0.9607843, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.30588236)
+
+[node name="GameOver" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(380, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0nqlu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="GameOver" type="Label" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_wqhvx")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_tbwuq")
+
+[node name="StatContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="FirstStatBox" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer/StatContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/StatContainer/FirstStatBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TimeSurvived" type="Label" parent="Panel/MarginContainer/VBoxContainer/StatContainer/FirstStatBox/HBoxContainer"]
+layout_mode = 2
+text = "TIME SURVIVED :"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/StatContainer/FirstStatBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7m3ot")
+
+[node name="Time" type="Label" parent="Panel/MarginContainer/VBoxContainer/StatContainer/FirstStatBox/HBoxContainer"]
+layout_mode = 2
+text = "60s"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="SecondStatBox" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer/StatContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/StatContainer/SecondStatBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="EnemyDestroyed" type="Label" parent="Panel/MarginContainer/VBoxContainer/StatContainer/SecondStatBox/HBoxContainer"]
+layout_mode = 2
+text = "ALIENS POPPED :"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/StatContainer/SecondStatBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7m3ot")
+
+[node name="EnemyCount" type="Label" parent="Panel/MarginContainer/VBoxContainer/StatContainer/SecondStatBox/HBoxContainer"]
+layout_mode = 2
+text = "500"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+theme_override_styles/separator = SubResource("StyleBoxEmpty_tbwuq")
+
+[node name="ThirdStatBox" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ThirdStatBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="OverallScore" type="Label" parent="Panel/MarginContainer/VBoxContainer/ThirdStatBox/HBoxContainer"]
+layout_mode = 2
+text = "TOTAL SCORE :"
+label_settings = SubResource("LabelSettings_v3hpu")
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/ThirdStatBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7m3ot")
+
+[node name="Score" type="Label" parent="Panel/MarginContainer/VBoxContainer/ThirdStatBox/HBoxContainer"]
+layout_mode = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_irg28")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = ExtResource("2_wqhvx")
+text = "PLAY AGAIN!"

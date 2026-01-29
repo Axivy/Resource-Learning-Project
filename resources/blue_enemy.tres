@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="enemy_type" load_steps=3 format=3 uid="uid://bdda6l5wqv8nk"]
+
+[ext_resource type="Script" uid="uid://do5lnbkpsu3o8" path="res://util/enemy_resource.gd" id="1_8ckt7"]
+[ext_resource type="Texture2D" uid="uid://v2ylxe4sxguo" path="res://assets/enemies/blueenemy.png" id="2_6gwux"]
+
+[resource]
+script = ExtResource("1_8ckt7")
+Name = "blue_enemy"
+health = 50.0
+speed = 200.0
+damage = 50.0
+texture = ExtResource("2_6gwux")
+metadata/_custom_type_script = "uid://do5lnbkpsu3o8"

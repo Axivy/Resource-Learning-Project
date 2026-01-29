@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="bullet_type" load_steps=3 format=3 uid="uid://cfe47vygg8grk"]
+
+[ext_resource type="Script" uid="uid://c4jd6et71l4kh" path="res://util/bullet_resource.gd" id="1_6fj7p"]
+[ext_resource type="Texture2D" uid="uid://dnb486h1liymn" path="res://assets/bullets/greenbullet.png" id="2_licoa"]
+
+[resource]
+script = ExtResource("1_6fj7p")
+Name = "green"
+speed = 400.0
+damage = 100.0
+type = 1
+texture = ExtResource("2_licoa")
+metadata/_custom_type_script = "uid://c4jd6et71l4kh"
